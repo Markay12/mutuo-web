@@ -1,0 +1,25 @@
+<!doctype html>
+<!--
+  FairShare web: tests.
+  Open http://localhost:5173/tests.html while the dev server is running.
+  Every line should be green; any red line shows what went wrong.
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FairShare tests</title>
+    <style>
+        body { font: 15px/1.6 -apple-system, system-ui, sans-serif; padding: 24px; max-width: 760px; margin: auto; }
+        .pass { color: #1a7f37; }
+        .fail { color: #cf222e; font-weight: 600; }
+        h1 { font-size: 20px; }
+        #summary { font-weight: 700; margin: 12px 0; }
+    </style>
+</head>
+<body>
+    <h1>FairShare tests</h1>
+    <div id="summary">Running...</div>
+    <div id="results"></div>
+    <script type="module" src="./js/tests/tests.js"></script>
+</body>
+</html>

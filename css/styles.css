@@ -1,0 +1,875 @@
+/*
+  styles.css
+  FairShare web
+
+  The "glass" look, matching the iPhone app: a soft gradient background with
+  glowing blobs, and frosted cards on top.
+
+  Themes work through CSS variables that js/lib/themes.js sets on <html>:
+      --accent  --bg-top  --bg-bottom  --glow
+  and data-scheme="light" | "dark" picks the text and card colors below.
+
+  Sections:  1 Variables   2 Page + background   3 Glass cards   4 Controls
+             5 Lists + rows   6 Tab bar   7 Modal sheet   8 Small pieces
+*/
+
+
+/* =====================================================================
+   1. Variables
+   ===================================================================== */
+
+:root
+{
+    --accent: #0A84FF;
+    --bg-top: #E6F2FF;
+    --bg-bottom: #CFE4FF;
+    --glow: #5AC8FA;
+
+    --radius: 24px;
+    --radius-small: 14px;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+}
+
+[data-scheme="light"]
+{
+    --text: #14161a;
+    --muted: rgba(20, 22, 26, 0.58);
+    --card: rgba(255, 255, 255, 0.55);
+    --card-border: rgba(255, 255, 255, 0.85);
+    --field: rgba(0, 0, 0, 0.06);
+    --pos: #1a9f4a;
+    --neg: #e0342b;
+    --shadow: 0 10px 30px rgba(20, 40, 80, 0.12);
+    color-scheme: light;
+}
+
+[data-scheme="dark"]
+{
+    --text: #f4f6fa;
+    --muted: rgba(244, 246, 250, 0.62);
+    --card: rgba(255, 255, 255, 0.08);
+    --card-border: rgba(255, 255, 255, 0.2);
+    --field: rgba(255, 255, 255, 0.09);
+    --pos: #30d158;
+    --neg: #ff453a;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+}
+
+
+/* =====================================================================
+   2. Page + background
+   ===================================================================== */
+
+*
+{
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body
+{
+    margin: 0;
+    min-height: 100%;
+}
+
+/* Every icon has a sensible default size; specific places override it below. */
+svg
+{
+    width: 20px;
+    height: 20px;
+    flex: none;
+}
+
+.section-title svg
+{
+    width: 15px;
+    height: 15px;
+}
+
+body
+{
+    font-family: var(--font);
+    color: var(--text);
+    background: linear-gradient(160deg, var(--bg-top), var(--bg-bottom)) fixed;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Two blurred color blobs behind everything */
+.bg
+{
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.blob
+{
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+}
+
+.blob.one
+{
+    width: 380px;
+    height: 380px;
+    top: -120px;
+    left: -100px;
+    background: var(--accent);
+    opacity: 0.45;
+}
+
+.blob.two
+{
+    width: 420px;
+    height: 420px;
+    bottom: -140px;
+    right: -120px;
+    background: var(--glow);
+    opacity: 0.4;
+}
+
+.shell
+{
+    /* No z-index here on purpose: it would trap modal sheets underneath the tab bar. */
+    position: relative;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px 16px 120px;
+}
+
+.page-title
+{
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 18px 4px 16px;
+}
+
+.topbar
+{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+}
+
+.topbar .title
+{
+    flex: 1;
+    text-align: center;
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.stack
+{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+
+/* =====================================================================
+   3. Glass cards
+   ===================================================================== */
+
+.glass
+{
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(26px) saturate(170%);
+    backdrop-filter: blur(26px) saturate(170%);
+}
+
+.card
+{
+    padding: 16px;
+}
+
+.section-title
+{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.caption
+{
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.muted
+{
+    color: var(--muted);
+}
+
+.empty
+{
+    padding: 28px 20px;
+    text-align: center;
+}
+
+.empty svg
+{
+    width: 42px;
+    height: 42px;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+.empty h3
+{
+    margin: 0 0 4px;
+}
+
+
+/* =====================================================================
+   4. Controls
+   ===================================================================== */
+
+.btn
+{
+    appearance: none;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 14px 18px;
+    border-radius: 999px;
+    width: 100%;
+    color: var(--accent);
+    transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.btn:active
+{
+    transform: scale(0.98);
+    opacity: 0.85;
+}
+
+.btn:disabled
+{
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn.accent
+{
+    background: var(--accent);
+    color: #fff;
+}
+
+.btn.glassy
+{
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+}
+
+.btn.danger
+{
+    color: var(--neg);
+}
+
+.btn.small
+{
+    width: auto;
+    padding: 8px 14px;
+    font-size: 14px;
+}
+
+.link
+{
+    appearance: none;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font: inherit;
+    color: var(--muted);
+    padding: 8px;
+}
+
+.icon-btn
+{
+    appearance: none;
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+}
+
+.icon-btn svg,
+.btn svg
+{
+    width: 22px;
+    height: 22px;
+}
+
+.field
+{
+    appearance: none;
+    width: 100%;
+    font: inherit;
+    font-size: 16px;
+    color: var(--text);
+    background: var(--field);
+    border: 1px solid transparent;
+    border-radius: var(--radius-small);
+    padding: 13px 14px;
+    outline: none;
+}
+
+.field:focus
+{
+    border-color: var(--accent);
+}
+
+.field::placeholder
+{
+    color: var(--muted);
+}
+
+.field.big
+{
+    font-size: 30px;
+    font-weight: 700;
+    padding: 10px 14px;
+}
+
+.field.narrow
+{
+    width: 92px;
+    text-align: right;
+}
+
+select.field
+{
+    cursor: pointer;
+}
+
+.seg
+{
+    display: flex;
+    padding: 3px;
+    gap: 2px;
+    background: var(--field);
+    border-radius: 12px;
+}
+
+.seg button
+{
+    appearance: none;
+    flex: 1;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 4px;
+    border-radius: 10px;
+    color: var(--text);
+    background: transparent;
+}
+
+.seg button.on
+{
+    background: var(--card-border);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+
+.chips
+{
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.chip
+{
+    appearance: none;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: var(--text);
+    background: var(--field);
+}
+
+.chip.on
+{
+    background: var(--accent);
+    color: #fff;
+}
+
+.error-text
+{
+    color: var(--neg);
+    font-size: 14px;
+    text-align: center;
+}
+
+.ok-text
+{
+    color: var(--pos);
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* =====================================================================
+   5. Lists + rows
+   ===================================================================== */
+
+.row
+{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.grow
+{
+    flex: 1;
+    min-width: 0;
+}
+
+.row-card
+{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    font: inherit;
+}
+
+button.row-card
+{
+    appearance: none;
+}
+
+.row-title
+{
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.avatar
+{
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.emoji-badge
+{
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    font-size: 28px;
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.amount
+{
+    text-align: right;
+}
+
+.amount .label
+{
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.amount .value
+{
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.pos
+{
+    color: var(--pos);
+}
+
+.neg
+{
+    color: var(--neg);
+}
+
+.summary
+{
+    display: flex;
+    padding: 16px;
+    text-align: center;
+}
+
+.summary > div
+{
+    flex: 1;
+}
+
+.summary > div + div
+{
+    border-left: 1px solid var(--card-border);
+}
+
+.summary .big
+{
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.hero
+{
+    text-align: center;
+    padding: 22px 16px;
+}
+
+.hero .big
+{
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.pay-row
+{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: var(--radius-small);
+    background: var(--field);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.member-row
+{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 0;
+}
+
+.member-row.selectable
+{
+    cursor: pointer;
+}
+
+.tick
+{
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--muted);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    flex: none;
+}
+
+.tick.on
+{
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.tick svg
+{
+    width: 14px;
+    height: 14px;
+}
+
+.theme-grid
+{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.swatch
+{
+    appearance: none;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font: inherit;
+    color: var(--text);
+    text-align: center;
+}
+
+.swatch .dot
+{
+    display: block;
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 6px;
+    border-radius: 50%;
+}
+
+.swatch.on .dot
+{
+    box-shadow: 0 0 0 3px var(--bg-top), 0 0 0 6px var(--text);
+}
+
+.color-row
+{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.color-dot
+{
+    appearance: none;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 0;
+}
+
+.color-dot.on
+{
+    box-shadow: 0 0 0 3px var(--bg-top), 0 0 0 5px var(--text);
+}
+
+
+/* =====================================================================
+   6. Tab bar
+   ===================================================================== */
+
+.tabbar
+{
+    position: fixed;
+    z-index: 5;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX( -50% );
+    width: min( 420px, calc( 100vw - 28px ) );
+    display: flex;
+    padding: 6px;
+    border-radius: 999px;
+}
+
+.tab
+{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 4px;
+    border-radius: 999px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.tab svg
+{
+    width: 22px;
+    height: 22px;
+}
+
+.tab.on
+{
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+
+/* =====================================================================
+   7. Modal sheet
+   ===================================================================== */
+
+.backdrop
+{
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.45);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+.sheet
+{
+    width: 100%;
+    max-width: 640px;
+    max-height: 94vh;
+    overflow-y: auto;
+    border-radius: 28px 28px 0 0;
+    padding: 0 16px 28px;
+    background: linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+    color: var(--text);
+    animation: rise 0.22s ease;
+}
+
+@media ( min-width: 700px )
+{
+    .backdrop
+    {
+        align-items: center;
+    }
+
+    .sheet
+    {
+        border-radius: 28px;
+    }
+}
+
+@keyframes rise
+{
+    from { transform: translateY( 40px ); opacity: 0; }
+    to   { transform: translateY( 0 ); opacity: 1; }
+}
+
+.sheet-head
+{
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+    background: linear-gradient(180deg, var(--bg-top) 70%, transparent);
+}
+
+.sheet-head .title
+{
+    flex: 1;
+    text-align: center;
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.sheet-head .btn
+{
+    width: auto;
+}
+
+
+/* =====================================================================
+   8. Small pieces
+   ===================================================================== */
+
+.auth
+{
+    max-width: 440px;
+    margin: 0 auto;
+    padding-top: 40px;
+}
+
+.auth .logo
+{
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.auth .logo svg
+{
+    width: 64px;
+    height: 64px;
+    color: var(--accent);
+}
+
+.auth h1
+{
+    text-align: center;
+    font-size: 34px;
+    margin: 0 0 6px;
+}
+
+.loading
+{
+    display: grid;
+    place-items: center;
+    min-height: 60vh;
+    color: var(--muted);
+}
+
+.banner
+{
+    padding: 10px 14px;
+    border-radius: var(--radius-small);
+    background: color-mix(in srgb, var(--neg) 18%, transparent);
+    color: var(--neg);
+    font-size: 14px;
+}
+
+.demo-tag
+{
+    position: fixed;
+    z-index: 6;
+    top: 10px;
+    right: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--accent);
+}
+
+.spin
+{
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 3px solid var(--field);
+    border-top-color: var(--accent);
+    animation: turn 0.8s linear infinite;
+    margin: 8px auto;
+}
+
+@keyframes turn
+{
+    to { transform: rotate( 360deg ); }
+}
