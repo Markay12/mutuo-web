@@ -1,6 +1,6 @@
 //
 //  GroupModal.js
-//  FairShare web
+//  Mutuo web
 //
 //  Create a group, or edit an existing one (name, emoji, members).
 //  You are always a member. Members are picked from your friends.

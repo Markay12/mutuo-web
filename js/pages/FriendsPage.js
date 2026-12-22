@@ -1,6 +1,6 @@
 //
 //  FriendsPage.js
-//  FairShare web
+//  Mutuo web
 //
 //  Tab 1: friend requests, overall totals, and every friend with their balance.
 //

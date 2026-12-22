@@ -1,6 +1,6 @@
 //
 //  money.js
-//  FairShare web
+//  Mutuo web
 //
 //  Money is stored as whole CENTS (integers) so adding amounts never
 //  produces rounding errors like 0.1 + 0.2 = 0.30000000000000004.

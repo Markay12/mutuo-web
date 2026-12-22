@@ -1,6 +1,6 @@
 //
 //  tests.js
-//  FairShare web
+//  Mutuo web
 //
 //  A tiny test runner (no tools needed) for the money math.
 //  These mirror the iPhone app's tests so both stay in agreement.

@@ -1,6 +1,6 @@
 //
 //  SettleModal.js
-//  FairShare web
+//  Mutuo web
 //
 //  Records a payment that clears (part of) a debt.
 //  A settlement is stored as an expense: "payer paid, receiver's share is the whole amount".

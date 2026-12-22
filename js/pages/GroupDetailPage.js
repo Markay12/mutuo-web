@@ -1,6 +1,6 @@
 //
 //  GroupDetailPage.js
-//  FairShare web
+//  Mutuo web
 //
 //  One group: your balance, member balances, "who pays whom", and expense history.
 //

@@ -1,6 +1,6 @@
 //
 //  ui.js
-//  FairShare web
+//  Mutuo web
 //
 //  One place that re-exports the UI library (Preact + hooks + htm templates).
 //  Every other file imports from here, so swapping the library later is easy.

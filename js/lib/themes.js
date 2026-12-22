@@ -1,6 +1,6 @@
 //
 //  themes.js
-//  FairShare web
+//  Mutuo web
 //
 //  The same six themes as the iPhone app, plus System / Light / Dark.
 //  Themes work by setting CSS variables on the page (see css/styles.css).
@@ -49,7 +49,10 @@ export const THEMES =
 
 export const APPEARANCES = [ "system", "light", "dark" ];
 
-const STORAGE_KEY = "fairshare.settings";
+const STORAGE_KEY = "mutuo.settings";
+
+/// The key used before the app was renamed, so saved preferences carry over.
+const OLD_STORAGE_KEY = "fairshare.settings";
 
 
 /// Default preferences.
@@ -63,7 +66,7 @@ export function loadSettings()
 {
     try
     {
-        const saved = JSON.parse( localStorage.getItem( STORAGE_KEY ) || "{}" );
+        const saved = JSON.parse( localStorage.getItem( STORAGE_KEY ) || localStorage.getItem( OLD_STORAGE_KEY ) || "{}" );
 
         return { ...defaults(), ...saved };
     }

@@ -1,6 +1,6 @@
 //
 //  auth.js
-//  FairShare web
+//  Mutuo web
 //
 //  Who is signed in. Same accounts as the iPhone app (Supabase email + password).
 //  Use it in any component with:  const auth = useAuth();
@@ -72,7 +72,7 @@ export function AuthProvider( { children } )
     // undefined = still checking for a saved login
     const [ session, setSession ] = useState( undefined );
     const [ demoAccount, setDemoAccount ] = useState(
-        { id: "demo-me", email: "demo@fairshare.app", displayName: "Demo", username: "demo" } );
+        { id: "demo-me", email: "demo@example.com", displayName: "Demo", username: "demo" } );
 
 
     // Restore the saved login, then listen for sign-in / sign-out / profile changes.

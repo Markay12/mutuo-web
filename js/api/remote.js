@@ -1,6 +1,6 @@
 //
 //  remote.js
-//  FairShare web
+//  Mutuo web
 //
 //  The REAL backend: reads and writes the Supabase database.
 //  Every function here has a twin in demo.js with the same name and shape,

@@ -1,6 +1,6 @@
 //
 //  GroupsPage.js
-//  FairShare web
+//  Mutuo web
 //
 //  Tab 2: your groups, each with your balance in it.
 //

@@ -1,6 +1,6 @@
 //
 //  ExpenseRow.js
-//  FairShare web
+//  Mutuo web
 //
 //  One line in an expense list.
 //

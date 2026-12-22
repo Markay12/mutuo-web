@@ -1,6 +1,6 @@
 //
 //  common.js
-//  FairShare web
+//  Mutuo web
 //
 //  Small reusable pieces used by many screens:
 //    Icon, Avatar, Section, EmptyState, BalanceLabel, Modal, SegControl, CurrencySelect

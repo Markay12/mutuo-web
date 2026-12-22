@@ -1,6 +1,6 @@
 //
 //  balances.js
-//  FairShare web
+//  Mutuo web
 //
 //  Works out who owes whom from a list of expenses.
 //  Sign rule used everywhere: POSITIVE = someone owes YOU / is owed money,

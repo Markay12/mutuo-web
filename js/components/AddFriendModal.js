@@ -1,9 +1,9 @@
 //
 //  AddFriendModal.js
-//  FairShare web
+//  Mutuo web
 //
 //  Add a friend two ways:
-//    - "Find on FairShare": search people with accounts and send a request.
+//    - "Find on Mutuo": search people with accounts and send a request.
 //    - "Add by name": a local-only friend, for people who don't use the app.
 //
 
@@ -13,7 +13,7 @@ import { useStore } from "../state/store.js";
 import { friendlyError } from "../state/auth.js";
 
 
-const MODES = [ { id: "find", label: "Find on FairShare" }, { id: "local", label: "Add by name" } ];
+const MODES = [ { id: "find", label: "Find on Mutuo" }, { id: "local", label: "Add by name" } ];
 
 
 export function AddFriendModal( { onClose } )
@@ -176,7 +176,7 @@ export function AddFriendModal( { onClose } )
                 : html`
                     <div style=${ { display: "grid", placeItems: "center" } }><${ Avatar } person=${ draftPerson } size=${ 88 } /></div>
                     <div class="caption" style=${ { textAlign: "center" } }>
-                        Local friends only exist in your list. Use this for people who don't have FairShare.
+                        Local friends only exist in your list. Use this for people who don't have Mutuo.
                     </div>
 
                     <${ Section } title="Name" icon="person">

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 #
 #  serve.py
-#  FairShare web
+#  Mutuo web
 #
 #  Tiny local web server for development.
 #  Unlike "python3 -m http.server" it tells the browser NOT to cache files,
@@ -27,5 +27,5 @@ class NoCacheHandler( http.server.SimpleHTTPRequestHandler ):
 socketserver.TCPServer.allow_reuse_address = True
 
 with socketserver.TCPServer( ( "127.0.0.1", PORT ), NoCacheHandler ) as server:
-    print( f"FairShare web running at http://localhost:{PORT}" )
+    print( f"Mutuo web running at http://localhost:{PORT}" )
     server.serve_forever()

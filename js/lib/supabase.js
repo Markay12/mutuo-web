@@ -1,6 +1,6 @@
 //
 //  supabase.js
-//  FairShare web
+//  Mutuo web
 //
 //  The one shared connection to Supabase (sign-in, database, functions).
 //

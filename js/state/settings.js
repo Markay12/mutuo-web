@@ -1,6 +1,6 @@
 //
 //  settings.js
-//  FairShare web
+//  Mutuo web
 //
 //  Theme, light/dark and default currency. Saved in this browser and applied
 //  to the page whenever they change (or when the computer switches to dark mode).

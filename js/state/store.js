@@ -1,6 +1,6 @@
 //
 //  store.js
-//  FairShare web
+//  Mutuo web
 //
 //  Holds friends, groups and expenses for the signed-in user, keeps them fresh,
 //  and gives every page the actions it needs.

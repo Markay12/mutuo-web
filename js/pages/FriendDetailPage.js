@@ -1,6 +1,6 @@
 //
 //  FriendDetailPage.js
-//  FairShare web
+//  Mutuo web
 //
 //  The individual tracker for one friend: balance, actions, history.
 //
@@ -88,7 +88,7 @@ export function FriendDetailPage( { friendId } )
 
             <div class="glass hero stack" style=${ { alignItems: "center" } }>
                 <${ Avatar } person=${ friend } size=${ 84 } />
-                ${ friend.username ? html`<div class="caption">@${ friend.username }</div>` : html`<div class="caption">Local friend (not on FairShare)</div>` }
+                ${ friend.username ? html`<div class="caption">@${ friend.username }</div>` : html`<div class="caption">Local friend (not on Mutuo)</div>` }
                 <div class="big">
                     <${ BalanceLabel } balances=${ balances } positiveText=${ friend.name + " owes you" } negativeText=${ "You owe " + friend.name } align="center" />
                 </div>

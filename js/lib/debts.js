@@ -1,6 +1,6 @@
 //
 //  debts.js
-//  FairShare web
+//  Mutuo web
 //
 //  "Who pays whom": the fewest payments that settle everyone.
 //  Same idea as the iPhone app's DebtSimplifier.swift.

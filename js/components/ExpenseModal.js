@@ -1,6 +1,6 @@
 //
 //  ExpenseModal.js
-//  FairShare web
+//  Mutuo web
 //
 //  Form for adding or editing an expense. Works for a friend tracker and a group.
 //  Same options as the iPhone app: equal, percent, exact, or "full amount".

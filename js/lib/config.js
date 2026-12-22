@@ -1,6 +1,6 @@
 //
 //  config.js
-//  FairShare web
+//  Mutuo web
 //
 //  Connection details for the Supabase project (same one the iPhone app uses).
 //

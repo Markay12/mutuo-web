@@ -1,6 +1,6 @@
 //
 //  SettingsPage.js
-//  FairShare web
+//  Mutuo web
 //
 //  Tab 3: your account card, theme, light/dark and default currency.
 //

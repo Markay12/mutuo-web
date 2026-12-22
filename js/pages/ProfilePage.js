@@ -1,6 +1,6 @@
 //
 //  ProfilePage.js
-//  FairShare web
+//  Mutuo web
 //
 //  Edit your profile: name, username, email, password, sign out.
 //

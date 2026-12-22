@@ -1,6 +1,6 @@
 //
 //  split.js
-//  FairShare web
+//  Mutuo web
 //
 //  Pure math: turns an expense into "how much does each person owe".
 //  Same rules as the iPhone app's SplitCalculator.swift.

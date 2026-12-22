@@ -1,6 +1,6 @@
-# FairShare web
+# Mutuo web
 
-The website version of FairShare: same glass look, same themes and dark mode, and the **same
+The website version of Mutuo: same glass look, same themes and dark mode, and the **same
 accounts** as the iPhone app (Supabase email + password). Friends on any device with a browser
 can use it, including Android.
 
@@ -47,19 +47,19 @@ Open <http://localhost:5173>.
 
 This folder is its own git repo, ready to publish.
 
-1. Create an empty **public** repo on GitHub (free accounts need public for Pages), e.g. `fairshare-web`.
+1. Create an empty **public** repo on GitHub (free accounts need public for Pages), e.g. `mutuo-web`.
 2. In this folder, commit and push:
 
    ```bash
    git add -A
-   git commit -m "FairShare web"
-   git remote add origin https://github.com/YOUR-NAME/fairshare-web.git
+   git commit -m "Mutuo web"
+   git remote add origin https://github.com/YOUR-NAME/mutuo-web.git
    git push -u origin main
    ```
 
 3. On GitHub open **Settings > Pages**. Under Source choose **Deploy from a branch**,
    branch `main`, folder `/ (root)`, then Save.
-4. After a minute or two the site is live at `https://YOUR-NAME.github.io/fairshare-web/`.
+4. After a minute or two the site is live at `https://YOUR-NAME.github.io/mutuo-web/`.
 
 The empty `.nojekyll` file tells GitHub to serve the files exactly as they are.
 Later updates are just `git add -A`, `git commit`, `git push`.

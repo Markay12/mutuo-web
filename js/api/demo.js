@@ -1,6 +1,6 @@
 //
 //  demo.js
-//  FairShare web
+//  Mutuo web
 //
 //  A pretend backend that keeps everything in memory. Open the site with
 //  ?demo=1 to use it: great for trying the screens with no account.

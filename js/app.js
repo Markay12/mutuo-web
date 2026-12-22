@@ -1,6 +1,6 @@
 //
 //  app.js
-//  FairShare web
+//  Mutuo web
 //
 //  Entry point: sets up settings, sign-in and data, then shows the right page.
 //

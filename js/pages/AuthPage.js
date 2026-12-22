@@ -1,6 +1,6 @@
 //
 //  AuthPage.js
-//  FairShare web
+//  Mutuo web
 //
 //  Create-account / sign-in screen. Same accounts as the iPhone app.
 //
@@ -76,7 +76,7 @@ export function AuthPage()
         <form class="auth stack" onSubmit=${ submit }>
             <div>
                 <div class="logo"><${ Icon } name="users" /></div>
-                <h1>FairShare</h1>
+                <h1>Mutuo</h1>
                 <div class="muted" style=${ { textAlign: "center" } }>Split expenses with friends. Same account as the iPhone app.</div>
             </div>
 

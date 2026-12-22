@@ -1,6 +1,6 @@
 //
 //  router.js
-//  FairShare web
+//  Mutuo web
 //
 //  A tiny router. Pages live after the # in the address, e.g.
 //      #/friends        #/friends/<id>        #/groups/<id>        #/settings/profile
