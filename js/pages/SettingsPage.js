@@ -8,6 +8,7 @@
 import { html } from "../lib/ui.js";
 import { Icon, Avatar, Section, SegControl, CurrencySelect } from "../components/common.js";
 import { useAuth } from "../state/auth.js";
+import { useStore } from "../state/store.js";
 import { useSettings } from "../state/settings.js";
 import { THEMES, APPEARANCES } from "../lib/themes.js";
 import { IS_DEMO } from "../lib/config.js";
@@ -21,6 +22,8 @@ export function SettingsPage()
     const auth = useAuth();
     const settings = useSettings();
     const account = auth.account;
+    const store = useStore();
+    const photo = store.personOf( store.meId ).photo;
 
     return html`
         <div class="stack">
@@ -28,7 +31,7 @@ export function SettingsPage()
 
             <${ Section } title="Account" icon="person">
                 <a class="row" href="#/settings/profile" style=${ { color: "inherit", textDecoration: "none" } }>
-                    <${ Avatar } person=${ { name: account.displayName, colorIndex: 0 } } size=${ 52 } />
+                    <${ Avatar } person=${ { name: account.displayName, colorIndex: 0, photo } } size=${ 52 } />
                     <div class="grow">
                         <div class="row-title">${ account.displayName }</div>
                         <div class="muted">@${ account.username }</div>

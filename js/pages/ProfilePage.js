@@ -8,12 +8,16 @@
 import { html, useState } from "../lib/ui.js";
 import { Icon, Avatar, Section } from "../components/common.js";
 import { useAuth, friendlyError } from "../state/auth.js";
+import { useStore } from "../state/store.js";
+import { shrinkPhoto } from "../lib/photos.js";
 
 
 export function ProfilePage()
 {
     const auth = useAuth();
     const account = auth.account;
+    const store = useStore();
+    const photo = store.personOf( store.meId ).photo;
 
     const [ displayName, setDisplayName ] = useState( account.displayName );
     const [ username, setUsername ] = useState( account.username );
@@ -42,6 +46,19 @@ export function ProfilePage()
         setBusy( false );
     }
 
+    /// Called when a picture is chosen from the file picker.
+    function pickPhoto( event )
+    {
+        const file = event.target.files[ 0 ];
+
+        event.target.value = "";
+
+        if ( file )
+        {
+            run( "Photo updated.", async () => store.setPhoto( await shrinkPhoto( file ) ) );
+        }
+    }
+
     function saveButton( label, action )
     {
         return html`<button class="btn glassy" type="button" disabled=${ busy } onClick=${ action }>${ label }</button>`;
@@ -56,8 +73,16 @@ export function ProfilePage()
                 <span style=${ { width: "44px" } }></span>
             </div>
 
-            <div style=${ { display: "grid", placeItems: "center" } }>
-                <${ Avatar } person=${ { name: displayName || "?", colorIndex: 0 } } size=${ 96 } />
+            <div class="stack" style=${ { justifyItems: "center", alignItems: "center" } }>
+                <${ Avatar } person=${ { name: displayName || "?", colorIndex: 0, photo } } size=${ 96 } />
+                <label class="btn glassy small">
+                    ${ photo ? "Change photo" : "Add photo" }
+                    <input type="file" accept="image/*" disabled=${ busy } onChange=${ pickPhoto } style=${ { display: "none" } } />
+                </label>
+                ${ photo ? html`
+                    <button class="btn glassy small danger" type="button" disabled=${ busy }
+                            onClick=${ () => run( "Photo removed.", () => store.setPhoto( null ) ) }>Remove photo</button>` : null }
+                <div class="caption">Friends and group members can see your photo.</div>
             </div>
 
             <${ Section } title="Name" icon="person">

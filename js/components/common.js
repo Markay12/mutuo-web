@@ -58,7 +58,7 @@ export function initials( name )
     return letters === "" ? "?" : letters.toUpperCase();
 }
 
-/// Colored circle with a person's initials.
+/// A person's photo, or a colored circle with their initials.
 export function Avatar( { person, size = 44 } )
 {
     const color = AVATAR_COLORS[ person.colorIndex % AVATAR_COLORS.length ];
@@ -69,6 +69,11 @@ export function Avatar( { person, size = 44 } )
         fontSize: Math.round( size * 0.38 ) + "px",
         background: `linear-gradient( 135deg, ${ color }, ${ color }99 )`
     };
+
+    if ( person.photo )
+    {
+        return html`<div class="avatar" style=${ style }><img src=${ person.photo } alt="" /></div>`;
+    }
 
     return html`<div class="avatar" style=${ style }>${ initials( person.name ) }</div>`;
 }

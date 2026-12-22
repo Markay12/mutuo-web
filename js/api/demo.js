@@ -68,6 +68,12 @@ export function createDemoApi( me )
 
     // MARK: - Loading
 
+    /// Demo photos live only in this tab.
+    async function setPhoto( blob )
+    {
+        db.people.set( me.id, { ...db.people.get( me.id ), photo: blob ? URL.createObjectURL( blob ) : null } );
+    }
+
     async function loadSnapshot()
     {
         return {
@@ -170,6 +176,7 @@ export function createDemoApi( me )
         saveExpense, deleteExpense,
         createGroup, updateGroup, deleteGroup,
         addPlaceholder,
+        setPhoto,
         searchUsers, sendRequest, acceptRequest, removeLink
     };
 }

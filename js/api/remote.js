@@ -16,6 +16,7 @@
 
 import { supabase } from "../lib/supabase.js";
 import { toCents, toDollars } from "../lib/money.js";
+import { photoUrl, saveMyPhoto } from "../lib/photos.js";
 
 
 /// Turns a Supabase { data, error } result into data, or throws the error.
@@ -46,7 +47,7 @@ export function createRemoteApi( me )
     {
         const [ friendRows, peopleRows, groupRows, memberRows, expenseRows ] = await Promise.all( [
             supabase.rpc( "my_friendships" ).then( unwrap ),
-            supabase.from( "people" ).select( "id, display_name, color_index, owner_id" ).then( unwrap ),
+            supabase.from( "people" ).select( "*" ).then( unwrap ),
             supabase.from( "groups" ).select( "id, name, emoji, created_by" ).then( unwrap ),
             supabase.from( "group_members" ).select( "group_id, person_id" ).then( unwrap ),
             supabase.from( "expenses" )
@@ -78,6 +79,15 @@ export function createRemoteApi( me )
         {
             people.set( me.id, toPerson( me.id, me.name, 0, null, false ) );
         }
+
+        // Photos: account rows have no owner. (The column is missing until
+        // migration 006 has run, so everyone simply shows initials.)
+        await Promise.all( peopleRows
+            .filter( ( r ) => r.owner_id === null && people.has( r.id ) )
+            .map( async ( r ) =>
+            {
+                people.get( r.id ).photo = await photoUrl( r.id, r.avatar_updated_at );
+            } ) );
 
         // Friends = accepted account friends + placeholders you created.
         const friendIds = [
@@ -226,6 +236,15 @@ export function createRemoteApi( me )
     }
 
 
+    // MARK: - Profile photo
+
+    /// `blob` is a small JPEG, or null to remove your photo.
+    async function setPhoto( blob )
+    {
+        await saveMyPhoto( me.id, blob );
+    }
+
+
     // MARK: - Friends
 
     /// A friend who doesn't use the app: a named person only you can see.
@@ -283,6 +302,7 @@ export function createRemoteApi( me )
         saveExpense, deleteExpense,
         createGroup, updateGroup, deleteGroup,
         addPlaceholder,
+        setPhoto,
         searchUsers, sendRequest, acceptRequest, removeLink
     };
 }
