@@ -11,6 +11,7 @@ import { html, useState, useEffect } from "../lib/ui.js";
 import { Modal, Section, Avatar, SegControl, AVATAR_COLORS } from "./common.js";
 import { useStore } from "../state/store.js";
 import { friendlyError } from "../state/auth.js";
+import { newId } from "../lib/id.js";
 
 
 const MODES = [ { id: "find", label: "Find on Mutuo" }, { id: "local", label: "Add by name" } ];
@@ -111,7 +112,7 @@ export function AddFriendModal( { onClose } )
     {
         try
         {
-            await store.addPlaceholder( { id: crypto.randomUUID(), name: name.trim(), colorIndex } );
+            await store.addPlaceholder( { id: newId(), name: name.trim(), colorIndex } );
             onClose();
         }
         catch ( problem )

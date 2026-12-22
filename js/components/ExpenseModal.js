@@ -13,6 +13,7 @@ import { useSettings } from "../state/settings.js";
 import { friendlyError } from "../state/auth.js";
 import { formatMoney, parseMoney, toDollars, toCents } from "../lib/money.js";
 import { sharesFor, evenSplit, SPLIT_TYPES } from "../lib/split.js";
+import { newId } from "../lib/id.js";
 
 
 /// Today as "YYYY-MM-DD" in the user's own time zone.
@@ -193,7 +194,7 @@ export function ExpenseModal( { context, editing, onClose } )
 
         const expense =
         {
-            id: editing ? editing.id : crypto.randomUUID(),
+            id: editing ? editing.id : newId(),
             groupId: isFriend ? null : context.group.id,
             title: title.trim(),
             location: location.trim(),

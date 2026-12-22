@@ -12,6 +12,7 @@ import { useStore } from "../state/store.js";
 import { useSettings } from "../state/settings.js";
 import { friendlyError } from "../state/auth.js";
 import { parseMoney, toDollars } from "../lib/money.js";
+import { newId } from "../lib/id.js";
 
 
 function todayString()
@@ -47,7 +48,7 @@ export function SettleModal( { members, groupId, suggestion, onClose } )
 
         const expense =
         {
-            id: crypto.randomUUID(),
+            id: newId(),
             groupId: groupId || null,
             title: "Settlement",
             location: "",

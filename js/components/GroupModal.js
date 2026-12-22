@@ -10,6 +10,7 @@ import { html, useState } from "../lib/ui.js";
 import { Modal, Section, Avatar, Icon } from "./common.js";
 import { useStore } from "../state/store.js";
 import { friendlyError } from "../state/auth.js";
+import { newId } from "../lib/id.js";
 
 
 const EMOJI_CHOICES = [ "🏠", "✈️", "🍕", "🎉", "🏖️", "🚗", "🎮", "🛒" ];
@@ -51,7 +52,7 @@ export function GroupModal( { editing, onClose } )
 
         const group =
         {
-            id: editing ? editing.id : crypto.randomUUID(),
+            id: editing ? editing.id : newId(),
             name: name.trim(),
             emoji,
             memberIds: [ store.meId, ...selected ]
