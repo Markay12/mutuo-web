@@ -6,7 +6,7 @@
 //
 
 import { html, useState } from "../lib/ui.js";
-import { Icon, SegControl } from "../components/common.js";
+import { Logo, SegControl } from "../components/common.js";
 import { useAuth, isValidUsername, friendlyError } from "../state/auth.js";
 
 
@@ -75,7 +75,7 @@ export function AuthPage()
     return html`
         <form class="auth stack" onSubmit=${ submit }>
             <div>
-                <div class="logo"><${ Icon } name="users" /></div>
+                <div class="logo"><${ Logo } /></div>
                 <h1>Mutuo</h1>
                 <div class="muted" style=${ { textAlign: "center" } }>Split expenses with friends. Same account as the iPhone app.</div>
             </div>

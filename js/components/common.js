@@ -3,7 +3,7 @@
 //  Mutuo web
 //
 //  Small reusable pieces used by many screens:
-//    Icon, Avatar, Section, EmptyState, BalanceLabel, Modal, SegControl, CurrencySelect
+//    Icon, Logo, Avatar, Section, EmptyState, BalanceLabel, Modal, SegControl, CurrencySelect
 //
 
 import { html, useEffect } from "../lib/ui.js";
@@ -40,6 +40,22 @@ export function Icon( { name } )
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d=${ ICON_PATHS[ name ] || "" } />
+        </svg>`;
+}
+
+
+// MARK: - Logo
+
+/// The Mutuo mark: two friends whose linked arms make an M. Drawn in the current
+/// text color. Same geometry as icons/favicon.svg, cropped to the mark.
+export function Logo()
+{
+    return html`
+        <svg viewBox="10.75 10.75 42.5 42.5" fill="currentColor" aria-hidden="true">
+            <circle cx="18" cy="16.5" r="5.75" />
+            <circle cx="46" cy="16.5" r="5.75" />
+            <path d="M18 49.5 V30 L32 42 L46 30 V49.5" fill="none" stroke="currentColor" stroke-width="7.5"
+                  stroke-linecap="round" stroke-linejoin="round" />
         </svg>`;
 }
 
