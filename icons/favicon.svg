@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <!-- Mutuo icon: two friends on the Ocean theme's blue -->
+    <defs>
+        <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="64">
+            <stop offset="0" stop-color="#5AC8FA"/>
+            <stop offset="1" stop-color="#0A84FF"/>
+        </linearGradient>
+    </defs>
+
+    <rect width="64" height="64" rx="15" fill="url(#sky)"/>
+
+    <!-- Friend behind -->
+    <g fill="#D6ECFF">
+        <circle cx="42" cy="23" r="8"/>
+        <path d="M28 49 a14 14 0 0 1 28 0 z"/>
+    </g>
+
+    <!-- Gap around the friend in front: same blue as the background -->
+    <g fill="url(#sky)">
+        <circle cx="25" cy="22" r="12.5"/>
+        <path d="M6 52 v-3 a19 17 0 0 1 38 0 v3 z"/>
+    </g>
+
+    <!-- Friend in front -->
+    <g fill="#FFFFFF">
+        <circle cx="25" cy="22" r="9.5"/>
+        <path d="M9 49 a16 14 0 0 1 32 0 z"/>
+    </g>
+</svg>
