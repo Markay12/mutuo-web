@@ -67,6 +67,20 @@ const AVATAR_COLORS = [ "#0A84FF", "#AF52DE", "#FF2D55", "#FF9500", "#00C7BE", "
 
 export { AVATAR_COLORS };
 
+/// Looks up a color. The number can come from somebody else's device, so any value must be safe.
+export function avatarColor( index )
+{
+    const count = AVATAR_COLORS.length;
+
+    return AVATAR_COLORS[ ( ( ( index || 0 ) % count ) + count ) % count ];
+}
+
+/// Background for a group's emoji: its own color, or a tint of the accent.
+export function groupTint( group )
+{
+    return Number.isInteger( group.colorIndex ) ? { background: avatarColor( group.colorIndex ) + "66" } : {};
+}
+
 /// Up to two letters from a name.
 export function initials( name )
 {
@@ -78,7 +92,7 @@ export function initials( name )
 /// A person's photo, or a colored circle with their initials.
 export function Avatar( { person, size = 44 } )
 {
-    const color = AVATAR_COLORS[ person.colorIndex % AVATAR_COLORS.length ];
+    const color = avatarColor( person.colorIndex );
     const style =
     {
         width: size + "px",

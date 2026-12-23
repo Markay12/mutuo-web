@@ -21,6 +21,7 @@
 :root
 {
     --accent: #0A84FF;
+    --on-accent: #FFFFFF;
     --bg-top: #E6F2FF;
     --bg-bottom: #CFE4FF;
     --glow: #5AC8FA;
@@ -270,7 +271,7 @@ body
 .btn.accent
 {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
 }
 
 .btn.glassy
@@ -423,7 +424,7 @@ select.field
 .chip.on
 {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
 }
 
 .error-text
@@ -617,7 +618,7 @@ button.row-card
     border: 2px solid var(--muted);
     display: grid;
     place-items: center;
-    color: #fff;
+    color: var(--on-accent);
     flex: none;
 }
 
@@ -686,6 +687,16 @@ button.row-card
 .color-dot.on
 {
     box-shadow: 0 0 0 3px var(--bg-top), 0 0 0 5px var(--text);
+}
+
+.color-well
+{
+    width: 52px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
 }
 
 /* Cropping a photo: everything outside the circle is dimmed */
@@ -910,7 +921,7 @@ button.row-card
     border-radius: 999px;
     font-size: 12px;
     font-weight: 700;
-    color: #fff;
+    color: var(--on-accent);
     background: var(--accent);
 }
 

@@ -8,9 +8,9 @@
 //
 //  Shapes used across the site (all money is in cents):
 //    Person  { id, name, colorIndex, username|null, isPlaceholder }
-//    Group   { id, name, emoji, memberIds[], createdBy }
+//    Group   { id, name, emoji, colorIndex|null, memberIds[], createdBy }
 //    Expense { id, groupId|null, title, location, notes, amount, currency, date,
-//              paidBy, splitType, isSettlement, createdBy,
+//              category, paidBy, splitType, isSettlement, createdBy,
 //              shares: { personId: cents }, inputs: { personId: number } }
 //
 
@@ -37,6 +37,34 @@ function toPerson( id, name, colorIndex, username, isPlaceholder )
 }
 
 
+/// What the database function save_expense receives. Exported for the tests.
+export function saveExpenseCall( expense )
+{
+    return {
+        expense:
+        {
+            id: expense.id,
+            group_id: expense.groupId,
+            title: expense.title,
+            location: expense.location,
+            notes: expense.notes,
+            category: expense.category || "other",
+            amount: toDollars( expense.amount ),
+            currency_code: expense.currency,
+            spent_on: expense.date,
+            paid_by: expense.paidBy,
+            split_type: expense.splitType,
+            is_settlement: expense.isSettlement
+        },
+        shares: Object.keys( expense.shares ).map( ( personId ) => ( {
+            person_id: personId,
+            share: toDollars( expense.shares[ personId ] ),
+            input_value: expense.inputs[ personId ] ?? null
+        } ) )
+    };
+}
+
+
 /// `me` is { id, name }: the signed-in user.
 export function createRemoteApi( me )
 {
@@ -48,7 +76,7 @@ export function createRemoteApi( me )
         const [ friendRows, peopleRows, groupRows, memberRows, expenseRows ] = await Promise.all( [
             supabase.rpc( "my_friendships" ).then( unwrap ),
             supabase.from( "people" ).select( "*" ).then( unwrap ),
-            supabase.from( "groups" ).select( "id, name, emoji, created_by" ).then( unwrap ),
+            supabase.from( "groups" ).select( "*" ).then( unwrap ),
             supabase.from( "group_members" ).select( "group_id, person_id" ).then( unwrap ),
             supabase.from( "expenses" )
                 .select( "*, expense_shares ( person_id, share, input_value )" )
@@ -102,6 +130,7 @@ export function createRemoteApi( me )
             id: g.id,
             name: g.name,
             emoji: g.emoji,
+            colorIndex: g.color_index ?? null,
             createdBy: g.created_by,
             memberIds: memberRows.filter( ( m ) => m.group_id === g.id ).map( ( m ) => m.person_id )
         } ) );
@@ -127,6 +156,7 @@ export function createRemoteApi( me )
                 title: row.title,
                 location: row.location,
                 notes: row.notes,
+                category: row.category || "other",
                 amount: toCents( row.amount ),
                 currency: row.currency_code,
                 date: row.spent_on,
@@ -145,45 +175,11 @@ export function createRemoteApi( me )
 
     // MARK: - Expenses
 
-    /// Creates or updates an expense and replaces its shares.
-    async function saveExpense( expense, isNew )
+    /// Creates or replaces an expense with its shares, in one request: both are
+    /// saved, or neither is (see supabase/009_save_expense.sql).
+    async function saveExpense( expense )
     {
-        const row =
-        {
-            id: expense.id,
-            group_id: expense.groupId,
-            title: expense.title,
-            location: expense.location,
-            notes: expense.notes,
-            amount: toDollars( expense.amount ),
-            currency_code: expense.currency,
-            spent_on: expense.date,
-            paid_by: expense.paidBy,
-            split_type: expense.splitType,
-            is_settlement: expense.isSettlement
-        };
-
-        if ( isNew )
-        {
-            unwrap( await supabase.from( "expenses" ).insert( { ...row, created_by: me.id } ) );
-        }
-        else
-        {
-            unwrap( await supabase.from( "expenses" ).update( row ).eq( "id", expense.id ) );
-            unwrap( await supabase.from( "expense_shares" ).delete().eq( "expense_id", expense.id ) );
-        }
-
-        const shareRows = Object.keys( expense.shares ).map( ( personId ) => ( {
-            expense_id: expense.id,
-            person_id: personId,
-            share: toDollars( expense.shares[ personId ] ),
-            input_value: expense.inputs[ personId ] ?? null
-        } ) );
-
-        if ( shareRows.length > 0 )
-        {
-            unwrap( await supabase.from( "expense_shares" ).insert( shareRows ) );
-        }
+        unwrap( await supabase.rpc( "save_expense", saveExpenseCall( expense ) ) );
     }
 
     async function deleteExpense( id )
@@ -197,7 +193,7 @@ export function createRemoteApi( me )
     async function createGroup( group )
     {
         unwrap( await supabase.from( "groups" ).insert( {
-            id: group.id, name: group.name, emoji: group.emoji, created_by: me.id
+            id: group.id, name: group.name, emoji: group.emoji, color_index: group.colorIndex, created_by: me.id
         } ) );
 
         const members = group.memberIds.map( ( personId ) => ( {
@@ -212,7 +208,7 @@ export function createRemoteApi( me )
     /// `previousMemberIds` lets us add or remove only the people who changed.
     async function updateGroup( group, previousMemberIds )
     {
-        unwrap( await supabase.from( "groups" ).update( { name: group.name, emoji: group.emoji } ).eq( "id", group.id ) );
+        unwrap( await supabase.from( "groups" ).update( { name: group.name, emoji: group.emoji, color_index: group.colorIndex } ).eq( "id", group.id ) );
 
         const removed = previousMemberIds.filter( ( id ) => !group.memberIds.includes( id ) );
         const added = group.memberIds.filter( ( id ) => !previousMemberIds.includes( id ) );

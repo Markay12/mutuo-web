@@ -52,6 +52,17 @@ export function SettingsPage()
                 </div>
             <//>
 
+            <${ Section } title="Accent color" icon="sliders">
+                <label class="row">
+                    <span class="grow">Buttons and highlights</span>
+                    <input class="color-well" type="color" value=${ settings.accent || THEMES[ settings.theme ].accent }
+                           onInput=${ ( e ) => settings.setAccent( e.target.value.toUpperCase() ) } />
+                </label>
+                ${ settings.accent
+                    ? html`<button class="btn glassy small" type="button" onClick=${ () => settings.setAccent( null ) }>Use the theme's color</button>`
+                    : html`<div class="caption">Using the ${ THEMES[ settings.theme ].name } theme's color.</div>` }
+            <//>
+
             <${ Section } title="Appearance" icon="sliders">
                 <${ SegControl } options=${ APPEARANCE_OPTIONS } value=${ settings.appearance } onChange=${ settings.setAppearance } />
             <//>

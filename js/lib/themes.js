@@ -7,6 +7,9 @@
 //  To add a theme: add an entry below, nothing else is needed.
 //
 
+import { readableAccent, textOnAccent } from "./accent.js";
+
+
 export const THEMES =
 {
     ocean:
@@ -58,7 +61,7 @@ const OLD_STORAGE_KEY = "fairshare.settings";
 /// Default preferences.
 function defaults()
 {
-    return { theme: "ocean", appearance: "system", currency: "USD" };
+    return { theme: "ocean", accent: null, appearance: "system", currency: "USD" };
 }
 
 /// Reads saved preferences from this browser.
@@ -105,7 +108,11 @@ export function applyTheme( settings )
     const palette = dark ? theme.dark : theme.light;
     const root = document.documentElement;
 
-    root.style.setProperty( "--accent", theme.accent );
+    // Your own accent (adjusted so it stays readable) or the theme's
+    const accent = settings.accent ? readableAccent( settings.accent, dark ) : theme.accent;
+
+    root.style.setProperty( "--accent", accent );
+    root.style.setProperty( "--on-accent", settings.accent ? textOnAccent( accent ) : "#FFFFFF" );
     root.style.setProperty( "--bg-top", palette.top );
     root.style.setProperty( "--bg-bottom", palette.bottom );
     root.style.setProperty( "--glow", palette.glow );

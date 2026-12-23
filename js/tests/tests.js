@@ -11,6 +11,11 @@ import { simplifyDebts, groupTransfers } from "../lib/debts.js";
 import { balancesWithFriend, netBalances, myNet, overallBalances } from "../lib/balances.js";
 import { parseMoney, toCents } from "../lib/money.js";
 import { passwordProblem } from "../lib/passwords.js";
+import { readableAccent, textOnAccent, contrast } from "../lib/accent.js";
+import { categoryOf } from "../lib/categories.js";
+import { lastEmoji } from "../lib/emoji.js";
+import { saveExpenseCall } from "../api/remote.js";
+import { avatarColor, AVATAR_COLORS } from "../components/common.js";
 import { startCrop, moveCrop, zoomCrop, pixelRect } from "../lib/crop.js";
 
 
@@ -274,6 +279,64 @@ test( "zooming keeps the middle and stays inside the photo", () =>
     equal( rect.x + rect.length / 2, 300 );
     equal( pixelRect( zoomCrop( moveCrop( zoomed, 9999, 9999 ), 0.1 ) ).length, 400 );
     equal( pixelRect( zoomCrop( moveCrop( zoomed, 9999, 9999 ), 0.1 ) ).y, 0 );
+} );
+
+
+// MARK: - Colors, emoji and categories
+
+test( "a good accent is left alone, an unreadable one is adjusted", () =>
+{
+    equal( readableAccent( "#0A84FF", false ), "#0A84FF" );
+    equal( readableAccent( "#FFFF00", false ), "#A1A20A" );
+    equal( readableAccent( "#000080", true ), "#5959AC" );
+
+    for ( const color of [ "#FFFFFF", "#000000", "#FFFF00", "#00FF00", "#123456" ] )
+    {
+        equal( contrast( readableAccent( color, false ), "#FFFFFF" ) >= 2.6, true );
+        equal( contrast( readableAccent( color, true ), "#14202E" ) >= 2.6, true );
+    }
+} );
+
+test( "text on the accent switches to black when white would vanish", () =>
+{
+    equal( textOnAccent( "#0A84FF" ), "#FFFFFF" );
+    equal( textOnAccent( "#FFFF00" ), "#14161A" );
+} );
+
+test( "the last emoji typed is picked, other text is ignored", () =>
+{
+    equal( lastEmoji( "beach 🏖️" ), "🏖️" );
+    equal( lastEmoji( "🍕👨‍👩‍👧" ), "👨‍👩‍👧" );
+    equal( lastEmoji( "🇵🇹" ), "🇵🇹" );
+    equal( lastEmoji( "abc 123 #" ), null );
+} );
+
+test( "unknown categories and odd color numbers are safe", () =>
+{
+    equal( categoryOf( "food" ).name, "Food & drink" );
+    equal( categoryOf( "from_the_future" ).id, "other" );
+    equal( avatarColor( -1 ), AVATAR_COLORS[ 7 ] );
+    equal( avatarColor( 9 ), AVATAR_COLORS[ 1 ] );
+} );
+
+
+// MARK: - Saving
+
+test( "an expense and its shares are sent together", () =>
+{
+    const call = saveExpenseCall( {
+        id: "e", groupId: null, title: "Dinner", location: "", notes: "", category: "food", amount: 3335, currency: "EUR",
+        date: "2026-12-12", paidBy: "a", splitType: "percentage", isSettlement: false,
+        shares: { a: 1334, b: 2001 }, inputs: { a: 40, b: 60 }
+    } );
+
+    equal( Object.keys( call ).sort().join(), "expense,shares" );
+    equal( call.expense.amount, 33.35 );
+    equal( call.expense.group_id, null );
+    equal( call.shares.length, 2 );
+    equal( call.shares[ 1 ].person_id, "b" );
+    equal( call.shares[ 1 ].share, 20.01 );
+    equal( call.shares[ 1 ].input_value, 60 );
 } );
 
 

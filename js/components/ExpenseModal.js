@@ -14,6 +14,7 @@ import { friendlyError } from "../state/auth.js";
 import { formatMoney, parseMoney, toDollars, toCents } from "../lib/money.js";
 import { sharesFor, evenSplit, SPLIT_TYPES } from "../lib/split.js";
 import { newId } from "../lib/id.js";
+import { CATEGORIES, categoryOf } from "../lib/categories.js";
 
 
 /// Today as "YYYY-MM-DD" in the user's own time zone.
@@ -70,6 +71,7 @@ export function ExpenseModal( { context, editing, onClose } )
     const [ title, setTitle ] = useState( editing ? editing.title : "" );
     const [ location, setLocation ] = useState( editing ? editing.location : "" );
     const [ notes, setNotes ] = useState( editing ? editing.notes : "" );
+    const [ category, setCategory ] = useState( editing ? editing.category : "other" );
     const [ amountText, setAmountText ] = useState( editing ? toDollars( editing.amount ).toFixed( 2 ) : "" );
     const [ currency, setCurrency ] = useState( editing ? editing.currency : settings.currency );
     const [ date, setDate ] = useState( editing ? editing.date : todayString() );
@@ -199,6 +201,7 @@ export function ExpenseModal( { context, editing, onClose } )
             title: title.trim(),
             location: location.trim(),
             notes: notes.trim(),
+            category,
             amount,
             currency,
             date,
@@ -259,6 +262,14 @@ export function ExpenseModal( { context, editing, onClose } )
                        onInput=${ ( e ) => setDate( e.target.value ) } />
                 <input class="field" placeholder="Notes (optional)" value=${ notes }
                        onInput=${ ( e ) => setNotes( e.target.value ) } />
+            <//>
+
+            <${ Section } title="Category" icon="receipt">
+                <div class="chips">
+                    ${ CATEGORIES.map( ( item ) => html`
+                        <button key=${ item.id } type="button" class=${ "chip " + ( categoryOf( category ).id === item.id ? "on" : "" ) }
+                                onClick=${ () => setCategory( item.id ) }>${ item.icon } ${ item.name }</button>` ) }
+                </div>
             <//>
 
             <${ Section } title="Amount" icon="swap">

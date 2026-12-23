@@ -28,7 +28,8 @@ Open <http://localhost:5173>.
 - Groups with member balances, **Who pays whom**, edit and delete
 - Expenses with description, location, notes, date, amount, currency, and four splits:
   equal, percent, exact, or full amount
-- 6 themes, System / Light / Dark, default currency
+- Expense categories, and an emoji and color for each group
+- 6 themes or your own accent color, System / Light / Dark, default currency
 
 ## Where things are
 
@@ -42,7 +43,7 @@ Open <http://localhost:5173>.
 | `js/state/` | Sign-in (`auth.js`), data (`store.js`), preferences (`settings.js`) |
 | `js/api/` | `remote.js` talks to Supabase, `demo.js` is the pretend backend with the same shape |
 | `js/lib/` | Pure logic: split math, balances, debts, money, themes, photos, Supabase connection |
-| `tests.html`, `js/tests/` | Tests for the money math, passwords and photo cropping |
+| `tests.html`, `js/tests/` | Tests for the money math, passwords, photo cropping and colors |
 | `CNAME` | Tells GitHub Pages to use www.getmutuo.com |
 | `vendor/` | Preact + htm and the Supabase library, saved locally (see `vendor/README.txt`) |
 

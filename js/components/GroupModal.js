@@ -2,15 +2,16 @@
 //  GroupModal.js
 //  Mutuo web
 //
-//  Create a group, or edit an existing one (name, emoji, members).
+//  Create a group, or edit an existing one (name, emoji, color, members).
 //  You are always a member. Members are picked from your friends.
 //
 
 import { html, useState } from "../lib/ui.js";
-import { Modal, Section, Avatar, Icon } from "./common.js";
+import { Modal, Section, Avatar, Icon, ColorDots } from "./common.js";
 import { useStore } from "../state/store.js";
 import { friendlyError } from "../state/auth.js";
 import { newId } from "../lib/id.js";
+import { lastEmoji } from "../lib/emoji.js";
 
 
 const EMOJI_CHOICES = [ "🏠", "✈️", "🍕", "🎉", "🏖️", "🚗", "🎮", "🛒" ];
@@ -22,6 +23,7 @@ export function GroupModal( { editing, onClose } )
 
     const [ name, setName ] = useState( editing ? editing.name : "" );
     const [ emoji, setEmoji ] = useState( editing ? editing.emoji : "🏠" );
+    const [ colorIndex, setColorIndex ] = useState( editing ? editing.colorIndex : null );    // null = accent color
     const [ selected, setSelected ] = useState( editing ? editing.memberIds.filter( ( id ) => id !== store.meId ) : [] );
     const [ busy, setBusy ] = useState( false );
     const [ errorText, setErrorText ] = useState( "" );
@@ -40,6 +42,21 @@ export function GroupModal( { editing, onClose } )
         }
     }
 
+    // The quick choices, plus the current emoji if it is not one of them.
+    const shownEmoji = EMOJI_CHOICES.includes( emoji ) ? EMOJI_CHOICES : [ emoji, ...EMOJI_CHOICES ];
+
+    function typeEmoji( event )
+    {
+        // Leave the box alone while an emoji is still being composed.
+        if ( event.isComposing )
+        {
+            return;
+        }
+
+        setEmoji( lastEmoji( event.target.value ) || emoji );
+        event.target.value = "";
+    }
+
     function toggle( id )
     {
         setSelected( selected.includes( id ) ? selected.filter( ( x ) => x !== id ) : [ ...selected, id ] );
@@ -55,6 +72,7 @@ export function GroupModal( { editing, onClose } )
             id: editing ? editing.id : newId(),
             name: name.trim(),
             emoji,
+            colorIndex,
             memberIds: [ store.meId, ...selected ]
         };
 
@@ -85,9 +103,17 @@ export function GroupModal( { editing, onClose } )
             <${ Section } title="Group" icon="grid">
                 <input class="field" placeholder="Group name" value=${ name } onInput=${ ( e ) => setName( e.target.value ) } />
                 <div class="chips">
-                    ${ EMOJI_CHOICES.map( ( choice ) => html`
+                    ${ shownEmoji.map( ( choice ) => html`
                         <button key=${ choice } type="button" class=${ "chip " + ( emoji === choice ? "on" : "" ) }
                                 style=${ { fontSize: "22px" } } onClick=${ () => setEmoji( choice ) }>${ choice }</button>` ) }
+                </div>
+                <input class="field" placeholder="Or type any emoji" aria-label="Any emoji" onInput=${ typeEmoji } />
+            <//>
+
+            <${ Section } title="Color" icon="sliders">
+                <${ ColorDots } value=${ colorIndex } onChange=${ ( index ) => setColorIndex( colorIndex === index ? null : index ) } />
+                <div class="caption">
+                    ${ colorIndex === null ? "Using your accent color. Everyone in the group sees the color you pick." : "Click the color again to use your accent color." }
                 </div>
             <//>
 

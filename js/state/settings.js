@@ -41,6 +41,7 @@ export function SettingsProvider( { children } )
     const value = useMemo( () => ( {
         ...settings,
         setTheme: ( theme ) => setSettings( ( old ) => ( { ...old, theme } ) ),
+        setAccent: ( accent ) => setSettings( ( old ) => ( { ...old, accent } ) ),    // null = the theme's
         setAppearance: ( appearance ) => setSettings( ( old ) => ( { ...old, appearance } ) ),
         setCurrency: ( currency ) => setSettings( ( old ) => ( { ...old, currency } ) )
     } ), [ settings ] );

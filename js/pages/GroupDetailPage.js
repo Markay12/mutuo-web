@@ -6,7 +6,7 @@
 //
 
 import { html, useState } from "../lib/ui.js";
-import { Icon, Avatar, Section, EmptyState, BalanceLabel } from "../components/common.js";
+import { Icon, Avatar, Section, EmptyState, BalanceLabel, groupTint } from "../components/common.js";
 import { ExpenseRow } from "../components/ExpenseRow.js";
 import { ExpenseModal } from "../components/ExpenseModal.js";
 import { SettleModal } from "../components/SettleModal.js";
@@ -70,7 +70,7 @@ export function GroupDetailPage( { groupId } )
             </div>
 
             <div class="glass hero stack" style=${ { alignItems: "center" } }>
-                <div style=${ { fontSize: "48px" } }>${ group.emoji }</div>
+                <div class="emoji-badge" style=${ { ...groupTint( group ), width: "84px", height: "84px", fontSize: "48px" } }>${ group.emoji }</div>
                 <div class="big">
                     <${ BalanceLabel } balances=${ nets[ store.meId ] || {} } positiveText="You are owed" negativeText="You owe" align="center" />
                 </div>

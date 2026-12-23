@@ -6,7 +6,7 @@
 //
 
 import { html, useState } from "../lib/ui.js";
-import { Icon, EmptyState, BalanceLabel } from "../components/common.js";
+import { Icon, EmptyState, BalanceLabel, groupTint } from "../components/common.js";
 import { GroupModal } from "../components/GroupModal.js";
 import { useStore } from "../state/store.js";
 import { netBalances } from "../lib/balances.js";
@@ -34,7 +34,7 @@ export function GroupsPage()
 
                     return html`
                         <a key=${ group.id } class="glass row-card" href=${ "#/groups/" + group.id }>
-                            <span class="emoji-badge">${ group.emoji }</span>
+                            <span class="emoji-badge" style=${ groupTint( group ) }>${ group.emoji }</span>
                             <div class="grow">
                                 <div class="row-title">${ group.name }</div>
                                 <div class="caption">${ group.memberIds.length } members</div>

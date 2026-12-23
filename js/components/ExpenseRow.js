@@ -9,6 +9,7 @@ import { html } from "../lib/ui.js";
 import { Icon } from "./common.js";
 import { useStore } from "../state/store.js";
 import { formatMoney } from "../lib/money.js";
+import { categoryOf } from "../lib/categories.js";
 
 
 /// "Nov 3, 2026" from "2026-11-03"
@@ -22,6 +23,13 @@ export function prettyDate( dateString )
 export function ExpenseRow( { expense, delta, onClick } )
 {
     const store = useStore();
+
+    const category = categoryOf( expense.category );
+
+    // The category's emoji, or a plain symbol for settlements and uncategorized expenses
+    const icon = expense.isSettlement || category.id === "other"
+        ? html`<${ Icon } name=${ expense.isSettlement ? "swap" : "receipt" } />`
+        : html`<span role="img" aria-label=${ category.name } style=${ { fontSize: "22px" } }>${ category.icon }</span>`;
 
     const parts = [ expense.isSettlement ? `${ store.personOf( expense.paidBy ).name } paid` : `Paid by ${ store.personOf( expense.paidBy ).name }` ];
 
@@ -45,7 +53,7 @@ export function ExpenseRow( { expense, delta, onClick } )
 
     return html`
         <button class="glass row-card" type="button" onClick=${ onClick }>
-            <span style=${ { color: "var(--accent)", width: "34px" } }><${ Icon } name=${ expense.isSettlement ? "swap" : "receipt" } /></span>
+            <span style=${ { color: "var(--accent)", width: "34px" } }>${ icon }</span>
             <div class="grow">
                 <div class="row-title">${ expense.isSettlement ? "Settled up" : expense.title }</div>
                 <div class="caption">${ parts.join( " · " ) }</div>

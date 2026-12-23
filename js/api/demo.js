@@ -26,7 +26,7 @@ function person( id, name, colorIndex, username, isPlaceholder = false )
 /// Builds a finished expense (shares are computed like the real app does).
 function expense( fields )
 {
-    const draft = { inputs: {}, location: "", notes: "", isSettlement: false, groupId: null, ...fields };
+    const draft = { inputs: {}, category: "other", location: "", notes: "", isSettlement: false, groupId: null, ...fields };
 
     return { ...draft, shares: sharesFor( draft ), createdBy: draft.paidBy };
 }
@@ -47,17 +47,17 @@ export function createDemoApi( me )
         friendIds: [ alex.id, jordan.id, sam.id ],
         incoming: [ person( "demo-casey", "Casey Morgan", 5, "casey" ) ],
         outgoing: [],
-        groups: [ { id: "demo-trip", name: "Lisbon Trip", emoji: "✈️", createdBy: me.id, memberIds: [ me.id, alex.id, jordan.id ] } ],
+        groups: [ { id: "demo-trip", name: "Lisbon Trip", emoji: "✈️", colorIndex: 3, createdBy: me.id, memberIds: [ me.id, alex.id, jordan.id ] } ],
         expenses:
         [
-            expense( { id: "e1", title: "Dinner at Nobu", location: "Downtown", amount: 9600, currency: "USD", date: dayString( 2 ),
+            expense( { id: "e1", title: "Dinner at Nobu", category: "food", location: "Downtown", amount: 9600, currency: "USD", date: dayString( 2 ),
                        paidBy: me.id, participantIds: [ me.id, sam.id ], splitType: "equal" } ),
-            expense( { id: "e2", title: "Concert ticket", location: "Madison Square", amount: 6000, currency: "USD", date: dayString( 5 ),
+            expense( { id: "e2", title: "Concert ticket", category: "entertainment", location: "Madison Square", amount: 6000, currency: "USD", date: dayString( 5 ),
                        paidBy: sam.id, participantIds: [ me.id, sam.id ], splitType: "fullAmount" } ),
-            expense( { id: "e3", title: "Apartment rental", location: "Alfama", amount: 40000, currency: "EUR", date: dayString( 9 ),
+            expense( { id: "e3", title: "Apartment rental", category: "travel", location: "Alfama", amount: 40000, currency: "EUR", date: dayString( 9 ),
                        paidBy: alex.id, participantIds: [ me.id, alex.id, jordan.id ], splitType: "percentage",
                        inputs: { [ me.id ]: 40, [ alex.id ]: 30, [ jordan.id ]: 30 }, groupId: "demo-trip" } ),
-            expense( { id: "e4", title: "Tram tickets", location: "Lisbon", amount: 4500, currency: "EUR", date: dayString( 8 ),
+            expense( { id: "e4", title: "Tram tickets", category: "transport", location: "Lisbon", amount: 4500, currency: "EUR", date: dayString( 8 ),
                        paidBy: me.id, participantIds: [ me.id, alex.id, jordan.id ], splitType: "equal", groupId: "demo-trip" } )
         ]
     };
