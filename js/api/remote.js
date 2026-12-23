@@ -244,6 +244,12 @@ export function createRemoteApi( me )
         await saveMyPhoto( me.id, blob );
     }
 
+    /// The color behind your initials when you have no photo.
+    async function setColor( colorIndex )
+    {
+        unwrap( await supabase.from( "people" ).update( { color_index: colorIndex } ).eq( "id", me.id ) );
+    }
+
 
     // MARK: - Friends
 
@@ -302,7 +308,7 @@ export function createRemoteApi( me )
         saveExpense, deleteExpense,
         createGroup, updateGroup, deleteGroup,
         addPlaceholder,
-        setPhoto,
+        setPhoto, setColor,
         searchUsers, sendRequest, acceptRequest, removeLink
     };
 }

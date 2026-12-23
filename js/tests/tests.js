@@ -2,7 +2,7 @@
 //  tests.js
 //  Mutuo web
 //
-//  A tiny test runner (no tools needed) for the money math.
+//  A tiny test runner (no tools needed) for the money math, passwords and cropping.
 //  These mirror the iPhone app's tests so both stay in agreement.
 //
 
@@ -10,6 +10,8 @@ import { evenSplit, sharesFor } from "../lib/split.js";
 import { simplifyDebts, groupTransfers } from "../lib/debts.js";
 import { balancesWithFriend, netBalances, myNet, overallBalances } from "../lib/balances.js";
 import { parseMoney, toCents } from "../lib/money.js";
+import { passwordProblem } from "../lib/passwords.js";
+import { startCrop, moveCrop, zoomCrop, pixelRect } from "../lib/crop.js";
 
 
 // MARK: - Mini test harness
@@ -218,6 +220,60 @@ test( "toCents avoids floating point errors", () =>
 {
     equal( toCents( 0.1 + 0.2 ), 30 );
     equal( toCents( 19.99 ), 1999 );
+} );
+
+
+// MARK: - Passwords
+
+const me = { email: "jordan.lee@example.com", username: "jordanl" };
+
+test( "weak passwords are refused", () =>
+{
+    for ( const weak of [ "", "short1!", "ninechars", "1234567890", "aaaaaaaaaaaa", "Password123!", "qwertyuiop",
+                          "mutuo-2026-!!", "xx-JordanL-99", "jordan.lee-rocks", "é".repeat( 5 ) + "abcd".repeat( 17 ) ] )
+    {
+        equal( passwordProblem( weak, me ) !== null, true );
+    }
+} );
+
+test( "strong passwords are accepted without forced symbols", () =>
+{
+    for ( const strong of [ "correct horse battery", "tR7#kq9!vMz2", "passwordless-otter-lamp", "ünïcödé-wörds" ] )
+    {
+        equal( passwordProblem( strong, me ), null );
+    }
+} );
+
+
+// MARK: - Photo cropping
+
+test( "a new crop is the centered square", () =>
+{
+    const rect = pixelRect( startCrop( 800, 400, 200 ) );
+
+    equal( rect.x, 200 );
+    equal( rect.y, 0 );
+    equal( rect.length, 400 );
+} );
+
+test( "the photo can't be dragged past its edges", () =>
+{
+    const crop = moveCrop( startCrop( 800, 400, 200 ), 9999, 9999 );
+
+    equal( pixelRect( crop ).x, 0 );
+    equal( pixelRect( crop ).y, 0 );
+    equal( pixelRect( moveCrop( crop, -9999, 0 ) ).x, 400 );
+} );
+
+test( "zooming keeps the middle and stays inside the photo", () =>
+{
+    const zoomed = zoomCrop( moveCrop( startCrop( 800, 400, 200 ), 50, 0 ), 2 );
+    const rect = pixelRect( zoomed );
+
+    equal( rect.length, 200 );
+    equal( rect.x + rect.length / 2, 300 );
+    equal( pixelRect( zoomCrop( moveCrop( zoomed, 9999, 9999 ), 0.1 ) ).length, 400 );
+    equal( pixelRect( zoomCrop( moveCrop( zoomed, 9999, 9999 ), 0.1 ) ).y, 0 );
 } );
 
 

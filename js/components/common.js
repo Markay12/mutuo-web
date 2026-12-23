@@ -8,6 +8,7 @@
 
 import { html, useEffect } from "../lib/ui.js";
 import { formatMoney, CURRENCY_CODES } from "../lib/money.js";
+import { PASSWORD_HINT } from "../lib/passwords.js";
 
 
 // MARK: - Icons
@@ -162,6 +163,30 @@ export function SegControl( { options, value, onChange } )
                     ${ option.label }
                 </button>` ) }
         </div>`;
+}
+
+/// A row of avatar colors to choose from.
+export function ColorDots( { value, onChange, disabled } )
+{
+    return html`
+        <div class="color-row">
+            ${ AVATAR_COLORS.map( ( color, index ) => html`
+                <button key=${ color } type="button" class=${ "color-dot " + ( value === index ? "on" : "" ) }
+                        style=${ { background: color } } disabled=${ disabled }
+                        aria-label=${ "Color " + ( index + 1 ) } aria-pressed=${ value === index }
+                        onClick=${ () => onChange( index ) }></button>` ) }
+        </div>`;
+}
+
+/// The line under a new-password field: the rule, then what is still wrong.
+export function PasswordHint( { password, problem } )
+{
+    if ( password === "" )
+    {
+        return html`<div class="caption">${ PASSWORD_HINT }</div>`;
+    }
+
+    return html`<div class=${ "caption " + ( problem ? "neg" : "pos" ) }>${ problem || "Good password." }</div>`;
 }
 
 export function CurrencySelect( { value, onChange } )

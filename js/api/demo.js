@@ -74,6 +74,11 @@ export function createDemoApi( me )
         db.people.set( me.id, { ...db.people.get( me.id ), photo: blob ? URL.createObjectURL( blob ) : null } );
     }
 
+    async function setColor( colorIndex )
+    {
+        db.people.set( me.id, { ...db.people.get( me.id ), colorIndex } );
+    }
+
     async function loadSnapshot()
     {
         return {
@@ -176,7 +181,7 @@ export function createDemoApi( me )
         saveExpense, deleteExpense,
         createGroup, updateGroup, deleteGroup,
         addPlaceholder,
-        setPhoto,
+        setPhoto, setColor,
         searchUsers, sendRequest, acceptRequest, removeLink
     };
 }

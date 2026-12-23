@@ -18,11 +18,11 @@ Open <http://localhost:5173>.
 
 - Add `?demo=1` to the address (<http://localhost:5173/?demo=1>) to try it with sample
   data and no account. Changes in demo mode are not saved.
-- Open <http://localhost:5173/tests.html> to run the money-math tests. Every line should be green.
+- Open <http://localhost:5173/tests.html> to run the tests. Every line should be green.
 
 ## What it does
 
-- Sign up / sign in, edit your profile (photo, name, username, email, password)
+- Sign up / sign in, edit your profile (photo with cropping, color, name, username, email, password)
 - Friends: search by username, send and accept requests, or add a local friend by name
 - Per-friend tracker with balance, expense history and **Settle Up**
 - Groups with member balances, **Who pays whom**, edit and delete
@@ -42,7 +42,7 @@ Open <http://localhost:5173>.
 | `js/state/` | Sign-in (`auth.js`), data (`store.js`), preferences (`settings.js`) |
 | `js/api/` | `remote.js` talks to Supabase, `demo.js` is the pretend backend with the same shape |
 | `js/lib/` | Pure logic: split math, balances, debts, money, themes, photos, Supabase connection |
-| `tests.html`, `js/tests/` | The money-math tests |
+| `tests.html`, `js/tests/` | Tests for the money math, passwords and photo cropping |
 | `CNAME` | Tells GitHub Pages to use www.getmutuo.com |
 | `vendor/` | Preact + htm and the Supabase library, saved locally (see `vendor/README.txt`) |
 

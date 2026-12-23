@@ -6,7 +6,8 @@
 //
 
 import { html, useState } from "../lib/ui.js";
-import { Logo, SegControl } from "../components/common.js";
+import { Logo, SegControl, PasswordHint } from "../components/common.js";
+import { passwordProblem } from "../lib/passwords.js";
 import { useAuth, isValidUsername, friendlyError } from "../state/auth.js";
 
 
@@ -27,8 +28,11 @@ export function AuthPage()
     const [ busy, setBusy ] = useState( false );
 
     const isSignUp = mode === "signUp";
-    const hasBasics = email.includes( "@" ) && password.length >= 6;
-    const canSubmit = isSignUp ? hasBasics && isValidUsername( username.toLowerCase() ) : hasBasics;
+    const hasBasics = email.includes( "@" ) && password !== "";
+    const problem = isSignUp ? passwordProblem( password, { email, username } ) : null;
+
+    // Signing in accepts any password: older accounts may have a shorter one.
+    const canSubmit = isSignUp ? hasBasics && !problem && isValidUsername( username.toLowerCase() ) : hasBasics;
 
 
     function chooseMode( newMode )
@@ -91,9 +95,10 @@ export function AuthPage()
 
                 <input class="field" type="email" placeholder="Email" autocomplete="email" value=${ email }
                        onInput=${ ( e ) => setEmail( e.target.value ) } />
-                <input class="field" type="password" placeholder="Password (6+ characters)"
+                <input class="field" type="password" placeholder="Password"
                        autocomplete=${ isSignUp ? "new-password" : "current-password" } value=${ password }
                        onInput=${ ( e ) => setPassword( e.target.value ) } />
+                ${ isSignUp ? html`<${ PasswordHint } password=${ password } problem=${ problem } />` : null }
             </div>
 
             ${ errorText ? html`<div class="error-text">${ errorText }</div>` : null }

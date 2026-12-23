@@ -23,7 +23,7 @@ export function SettingsPage()
     const settings = useSettings();
     const account = auth.account;
     const store = useStore();
-    const photo = store.personOf( store.meId ).photo;
+    const { photo, colorIndex } = store.personOf( store.meId );
 
     return html`
         <div class="stack">
@@ -31,7 +31,7 @@ export function SettingsPage()
 
             <${ Section } title="Account" icon="person">
                 <a class="row" href="#/settings/profile" style=${ { color: "inherit", textDecoration: "none" } }>
-                    <${ Avatar } person=${ { name: account.displayName, colorIndex: 0, photo } } size=${ 52 } />
+                    <${ Avatar } person=${ { name: account.displayName, colorIndex, photo } } size=${ 52 } />
                     <div class="grow">
                         <div class="row-title">${ account.displayName }</div>
                         <div class="muted">@${ account.username }</div>

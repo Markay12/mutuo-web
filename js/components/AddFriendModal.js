@@ -8,7 +8,7 @@
 //
 
 import { html, useState, useEffect } from "../lib/ui.js";
-import { Modal, Section, Avatar, SegControl, AVATAR_COLORS } from "./common.js";
+import { Modal, Section, Avatar, SegControl, ColorDots } from "./common.js";
 import { useStore } from "../state/store.js";
 import { friendlyError } from "../state/auth.js";
 import { newId } from "../lib/id.js";
@@ -185,12 +185,7 @@ export function AddFriendModal( { onClose } )
                     <//>
 
                     <${ Section } title="Color" icon="person">
-                        <div class="color-row">
-                            ${ AVATAR_COLORS.map( ( color, index ) => html`
-                                <button key=${ color } type="button" class=${ "color-dot " + ( colorIndex === index ? "on" : "" ) }
-                                        style=${ { background: color } } aria-label=${ "Color " + ( index + 1 ) }
-                                        onClick=${ () => setColorIndex( index ) }></button>` ) }
-                        </div>
+                        <${ ColorDots } value=${ colorIndex } onChange=${ setColorIndex } />
                     <//>
 
                     ${ message ? html`<div class="error-text">${ message }</div>` : null }` }

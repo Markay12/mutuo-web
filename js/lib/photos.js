@@ -2,11 +2,12 @@
 //  photos.js
 //  Mutuo web
 //
-//  Profile photo helpers: shrinking a picked picture, and fetching friends'
+//  Profile photo helpers: cropping a picked picture, and fetching friends'
 //  photos from the private "avatars" bucket.
 //
 
 import { supabase } from "./supabase.js";
+import { pixelRect } from "./crop.js";
 
 
 const BUCKET = "avatars";
@@ -24,26 +25,43 @@ function photoPath( id )
     return `${ id }/avatar.jpg`;
 }
 
-/// Turns any picked picture into a small JPEG.
-export async function shrinkPhoto( file )
+/// Opens a picked file, turned the right way up and ready for cropping.
+export async function openPhoto( file )
 {
-    let bitmap;
-
     try
     {
-        bitmap = await createImageBitmap( file );
+        return await createImageBitmap( file );
     }
     catch ( problem )
     {
         throw new Error( "That file couldn't be read as a picture. Try a JPEG or PNG." );
     }
+}
 
-    const scale = Math.min( 1, MAX_SIDE / Math.max( bitmap.width, bitmap.height ) );
+/// Draws the chosen part of a picture so it fills a square canvas.
+export function drawCrop( canvas, bitmap, crop )
+{
+    const context = canvas.getContext( "2d" );
+    const { x, y, length } = pixelRect( crop );
+
+    // JPEG has no transparency: see-through pictures get a white background.
+    context.fillStyle = "#FFFFFF";
+    context.fillRect( 0, 0, canvas.width, canvas.height );
+
+    context.imageSmoothingQuality = "high";
+    context.drawImage( bitmap, x, y, length, length, 0, 0, canvas.width, canvas.height );
+}
+
+/// The chosen part of a picture as a small JPEG, ready to upload.
+export async function cropToJpeg( bitmap, crop )
+{
     const canvas = document.createElement( "canvas" );
+    const side = Math.max( 1, Math.min( MAX_SIDE, Math.round( pixelRect( crop ).length ) ) );
 
-    canvas.width = Math.round( bitmap.width * scale );
-    canvas.height = Math.round( bitmap.height * scale );
-    canvas.getContext( "2d" ).drawImage( bitmap, 0, 0, canvas.width, canvas.height );
+    canvas.width = side;
+    canvas.height = side;
+
+    drawCrop( canvas, bitmap, crop );
 
     return new Promise( ( resolve ) => canvas.toBlob( resolve, "image/jpeg", 0.8 ) );
 }

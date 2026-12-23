@@ -9,6 +9,7 @@
 import { createContext, useContext, useState, useEffect, useMemo, html } from "../lib/ui.js";
 import { supabase } from "../lib/supabase.js";
 import { IS_DEMO } from "../lib/config.js";
+import { passwordProblem } from "../lib/passwords.js";
 
 
 const AuthContext = createContext( null );
@@ -121,6 +122,13 @@ export function AuthProvider( { children } )
             if ( !isValidUsername( clean ) )
             {
                 throw new Error( "Usernames are 3-20 characters: letters, numbers or underscores." );
+            }
+
+            const problem = passwordProblem( password, { email, username: clean } );
+
+            if ( problem )
+            {
+                throw new Error( problem );
             }
 
             // Check first so the error message is friendly.
@@ -266,9 +274,11 @@ export function AuthProvider( { children } )
 
         async function updatePassword( password )
         {
-            if ( password.length < 6 )
+            const problem = passwordProblem( password, { email: account.email, username: account.username } );
+
+            if ( problem )
             {
-                throw new Error( "Passwords need at least 6 characters." );
+                throw new Error( problem );
             }
 
             if ( IS_DEMO )

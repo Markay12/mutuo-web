@@ -2,14 +2,16 @@
 //  ProfilePage.js
 //  Mutuo web
 //
-//  Edit your profile: name, username, email, password, sign out.
+//  Edit your profile: photo, color, name, username, email, password, sign out.
 //
 
 import { html, useState } from "../lib/ui.js";
-import { Icon, Avatar, Section } from "../components/common.js";
+import { Icon, Avatar, Section, ColorDots, PasswordHint } from "../components/common.js";
 import { useAuth, friendlyError } from "../state/auth.js";
 import { useStore } from "../state/store.js";
-import { shrinkPhoto } from "../lib/photos.js";
+import { CropModal } from "../components/CropModal.js";
+import { openPhoto } from "../lib/photos.js";
+import { passwordProblem } from "../lib/passwords.js";
 
 
 export function ProfilePage()
@@ -17,12 +19,13 @@ export function ProfilePage()
     const auth = useAuth();
     const account = auth.account;
     const store = useStore();
-    const photo = store.personOf( store.meId ).photo;
+    const { photo, colorIndex } = store.personOf( store.meId );
 
     const [ displayName, setDisplayName ] = useState( account.displayName );
     const [ username, setUsername ] = useState( account.username );
     const [ email, setEmail ] = useState( account.email );
     const [ newPassword, setNewPassword ] = useState( "" );
+    const [ bitmap, setBitmap ] = useState( null );    // a picked photo being cropped
     const [ busy, setBusy ] = useState( false );
     const [ status, setStatus ] = useState( { text: "", isError: false } );
 
@@ -36,7 +39,7 @@ export function ProfilePage()
         try
         {
             await work();
-            setStatus( { text: successText, isError: false } );
+            setStatus( { text: successText || "", isError: false } );
         }
         catch ( problem )
         {
@@ -55,8 +58,14 @@ export function ProfilePage()
 
         if ( file )
         {
-            run( "Photo updated.", async () => store.setPhoto( await shrinkPhoto( file ) ) );
+            run( null, async () => setBitmap( await openPhoto( file ) ) );
         }
+    }
+
+    function savePhoto( blob )
+    {
+        setBitmap( null );
+        run( "Photo updated.", () => store.setPhoto( blob ) );
     }
 
     function saveButton( label, action )
@@ -74,7 +83,7 @@ export function ProfilePage()
             </div>
 
             <div class="stack" style=${ { justifyItems: "center", alignItems: "center" } }>
-                <${ Avatar } person=${ { name: displayName || "?", colorIndex: 0, photo } } size=${ 96 } />
+                <${ Avatar } person=${ { name: displayName || "?", colorIndex, photo } } size=${ 96 } />
                 <label class="btn glassy small">
                     ${ photo ? "Change photo" : "Add photo" }
                     <input type="file" accept="image/*" disabled=${ busy } onChange=${ pickPhoto } style=${ { display: "none" } } />
@@ -84,6 +93,12 @@ export function ProfilePage()
                             onClick=${ () => run( "Photo removed.", () => store.setPhoto( null ) ) }>Remove photo</button>` : null }
                 <div class="caption">Friends and group members can see your photo.</div>
             </div>
+
+            <${ Section } title="Color" icon="person">
+                <${ ColorDots } value=${ colorIndex } disabled=${ busy }
+                                onChange=${ ( index ) => run( "Color updated.", () => store.setColor( index ) ) } />
+                <div class="caption">Shown behind your initials when you don't have a photo.</div>
+            <//>
 
             <${ Section } title="Name" icon="person">
                 <input class="field" placeholder="Your name" autocomplete="name" value=${ displayName }
@@ -105,13 +120,17 @@ export function ProfilePage()
             <//>
 
             <${ Section } title="Password" icon="person">
-                <input class="field" type="password" placeholder="New password (6+ characters)" autocomplete="new-password" value=${ newPassword }
+                <input class="field" type="password" placeholder="New password" autocomplete="new-password" value=${ newPassword }
                        onInput=${ ( e ) => setNewPassword( e.target.value ) } />
+                <${ PasswordHint } password=${ newPassword }
+                                   problem=${ passwordProblem( newPassword, { email: account.email, username: account.username } ) } />
                 ${ saveButton( "Change password", () => run( "Password updated.", async () => { await auth.updatePassword( newPassword ); setNewPassword( "" ); } ) ) }
             <//>
 
             ${ status.text ? html`<div class=${ status.isError ? "error-text" : "ok-text" }>${ status.text }</div>` : null }
 
             <button class="btn glassy danger" type="button" onClick=${ () => auth.signOut() }>Sign out</button>
+
+            ${ bitmap ? html`<${ CropModal } bitmap=${ bitmap } onClose=${ () => setBitmap( null ) } onSave=${ savePhoto } />` : null }
         </div>`;
 }

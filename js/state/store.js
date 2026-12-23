@@ -83,8 +83,9 @@ export function StoreProvider( { children } )
             if ( id === accountId )
             {
                 const photo = people.get( id )?.photo || null;
+                const colorIndex = people.get( id )?.colorIndex || 0;
 
-                return { id, name: "You", colorIndex: 0, username: null, isPlaceholder: false, photo };
+                return { id, name: "You", colorIndex, username: null, isPlaceholder: false, photo };
             }
 
             return people.get( id ) || { id, name: "Someone", colorIndex: 0, username: null, isPlaceholder: false };
@@ -119,6 +120,7 @@ export function StoreProvider( { children } )
             updateGroup: ( group, previousMemberIds ) => act( () => api.updateGroup( group, previousMemberIds ) ),
             deleteGroup: ( id ) => act( () => api.deleteGroup( id ) ),
             setPhoto: ( blob ) => act( () => api.setPhoto( blob ) ),
+            setColor: ( colorIndex ) => act( () => api.setColor( colorIndex ) ),
             addPlaceholder: ( person ) => act( () => api.addPlaceholder( person ) ),
             searchUsers: ( text ) => api.searchUsers( text ),
             sendRequest: ( userId ) => act( () => api.sendRequest( userId ) ),
